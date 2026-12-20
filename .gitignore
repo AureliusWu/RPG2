@@ -1,0 +1,8 @@
+.transfer/
+dist/
+node_modules/
+check/frames/
+check/proof/
+check/content.json
+*.log
+.DS_Store

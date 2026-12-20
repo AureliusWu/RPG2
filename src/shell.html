@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#061627"><meta name="color-scheme" content="dark">
+<title>七路夜行 · 把终点站开回来</title>
+<style>
+*{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;overscroll-behavior:none;background:#051322;color:#fff6de;font-family:"Noto Sans CJK SC","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+body{display:grid;place-items:center;background:radial-gradient(ellipse at center,#14354b,#030e1c);overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{display:grid;position:relative;width:100%;height:100%;max-width:1710px;max-height:1124px;align-items:center;justify-items:center;min-width:0;min-height:0}
+svg#cab{position:absolute;width:100%;height:100%;inset:0;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;overflow:hidden;-webkit-touch-callout:none}
+[data-k]{cursor:pointer;outline:none}.hot{transition:fill .12s}.hot:hover{fill:#ffffff19}[data-k]:active .hot{fill:#fff4}[data-k]:focus-visible .hot{stroke:#fff3bb;stroke-width:3px;fill:#ffffff17}
+#flash{pointer-events:none}.drop{animation:fall .24s cubic-bezier(.15,.68,.32,1.25)}.spoke{animation:out .43s ease-out forwards}.fly{animation:fly .65s ease-out forwards}.pop{animation:pop .24s ease-out}.route{animation:route .18s ease-out}
+@keyframes route{from{opacity:.48;transform:translateY(7px)}to{opacity:1;transform:none}}
+@keyframes fall{from{opacity:.5;transform:translateY(var(--d))}to{opacity:1;transform:none}}
+@keyframes out{from{transform:translate(0,0);opacity:1}to{transform:translate(var(--x),var(--y));opacity:0}}
+@keyframes fly{0%{opacity:0;transform:translateY(8px)}20%,65%{opacity:1}100%{opacity:0;transform:translateY(-34px)}}
+@keyframes pop{from{opacity:.9;transform:translateX(-5px)}40%{transform:translateX(4px)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.drop,.pop,.route{animation:none}.spoke,.fly{display:none}}
+#read{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#loading{padding:1rem;text-align:center;font-size:18px;line-height:1.8}
+</style></head><body><main id="frame">
+<div id="loading">七路夜行　·　准备发车<br>若长时间停在这里，请下载文件，用浏览器打开并允许脚本运行。</div>
+<svg id="cab" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" role="group" aria-label="七路夜行" preserveAspectRatio="xMidYMid meet" font-family="Noto Sans CJK SC,PingFang SC,Microsoft YaHei,system-ui,sans-serif">
+__DEFS__<g id="stage"></g><g id="flash" aria-hidden="true"></g></svg>
+<div id="read" role="status" aria-live="polite"></div>
+</main>
+<script>
+(()=>{'use strict';
+__SCRIPTS__
+})();
+</script>
+</body></html>
