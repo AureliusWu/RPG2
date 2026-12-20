@@ -1,0 +1,27 @@
+name: Import original game script PDF
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import-script.yml']
+permissions:
+  contents: write
+jobs:
+  import-script:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Reassemble the two verified parts in this repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          api="repos/$GITHUB_REPOSITORY/git/blobs"
+          for part in e731170aeae51e8121c5f5435bd207d454e47445 edb68d9df6d77149ddc48526797f216612b7b83e; do
+            gh api "$api/$part" --jq '.content' | base64 --decode >> script.pdf
+          done
+          echo "d63db515ae69a664bbb64435007543fa1f5da449c801acf1b0c4562365798f78  script.pdf" | sha256sum -c -
+          python3 -c 'import base64,json; print(json.dumps(dict(encoding="base64",content=base64.b64encode(open("script.pdf","rb").read()).decode())))' > blob.json
+          result="$(gh api -X POST "$api" --input blob.json --jq '.sha')"
+          echo "Script PDF blob $result"
+          test "$result" = 8ed223f9870e081a66297f757c5941b5bd0a8e4c
